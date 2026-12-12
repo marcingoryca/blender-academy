@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORMA — akademia Blendera 3D</title>
+  <meta name="description" content="Naucz się Blendera od podstaw do zaawansowanych scen: modelowanie, sculpting, rigging, animacja, materiały PBR, światło, render, Geometry Nodes i postprodukcja. Praktyczne lekcje po polsku.">
+  <meta name="theme-color" content="#08090d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090d'/%3E%3Cpath d='M32 9 55 22v22L32 57 9 44V22Z' fill='%23f59e4a' stroke='%23f4f2ed' stroke-width='2'/%3E%3Cpath d='M32 9v26m0 0L9 22m23 13 23-13M32 35v22' stroke='%2308090d' stroke-width='2' opacity='.45'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo" aria-label="FORMA — strona główna">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>FORMA<small>akademia 3D</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki">Ścieżki</a>
+        <a href="#program">Program</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#lookdev">Lookdev</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Akademia Blendera · po polsku</div>
+        <h1>Od pierwszej kostki do <em>gotowej sceny.</em></h1>
+        <p>Blender od absolutnych podstaw po świadomy lookdev i render. Modelowanie, sculpting, rigging, animacja, materiały PBR, światło, Geometry Nodes i postprodukcja — bez kolekcjonowania tutoriali.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Zacznij za darmo <span data-icon="arrowRight"></span></a>
+          <a href="#program" class="btn btn--ghost">Zobacz program</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10</strong><span>kursów</span></div>
+          <div><strong>44</strong><span>lekcje</span></div>
+          <div><strong>4</strong><span>narzędzia praktyki</span></div>
+          <div><strong>100%</strong><span>po polsku</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b101a"/>
+                <stop offset="0.6" stop-color="#101724"/>
+                <stop offset="1" stop-color="#07090d"/>
+              </linearGradient>
+              <linearGradient id="bTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe0b8"/>
+                <stop offset="1" stop-color="#f59e4a"/>
+              </linearGradient>
+              <linearGradient id="bLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#243654"/>
+                <stop offset="1" stop-color="#101827"/>
+              </linearGradient>
+              <linearGradient id="bRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#18202f"/>
+                <stop offset="1" stop-color="#090d14"/>
+              </linearGradient>
+              <radialGradient id="bGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#f59e4a" stop-opacity="0.42"/>
+                <stop offset="1" stop-color="#f59e4a" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bBlue" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#60a5fa" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="bBlur"><feGaussianBlur stdDeviation="14"/></filter>
+              <filter id="bBlur4"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#bSky)"/>
+
+            <!-- grid -->
+            <g stroke="#3a4a66" stroke-width="1" opacity="0.28">
+              <path d="M0 420 H720 M0 450 H720 M0 482 H720"/>
+              <path d="M60 330 H660 M40 365 H680"/>
+              <path d="M110 300 H610 M90 390 H630"/>
+              <path d="M140 420 L70 520 M260 420 L220 520 M380 420 L370 520 M500 420 L520 520 M620 420 L670 520"/>
+            </g>
+
+            <circle cx="360" cy="270" r="260" fill="url(#bGlow)"/>
+            <circle cx="520" cy="320" r="200" fill="url(#bBlue)"/>
+
+            <!-- cube -->
+            <g stroke="#f4f2ed" stroke-width="2" stroke-linejoin="round">
+              <path d="M360 150 L510 228 L360 306 L210 228 Z" fill="url(#bTop)"/>
+              <path d="M210 228 L360 306 L360 470 L210 392 Z" fill="url(#bLeft)"/>
+              <path d="M510 228 L360 306 L360 470 L510 392 Z" fill="url(#bRight)"/>
+            </g>
+            <g stroke="rgba(255,255,255,.28)" stroke-width="1.2" fill="none">
+              <path d="M260 203 L410 281 M310 178 L460 256 M260 330 L260 430 M310 350 L310 455 M410 350 L410 455 M460 330 L460 430"/>
+              <path d="M360 306 L360 470 M210 228 L360 306 M510 228 L360 306"/>
+            </g>
+
+            <!-- rim light -->
+            <path d="M360 150 L510 228 L510 392" stroke="#ffb066" stroke-width="5" fill="none" opacity="0.9" filter="url(#bBlur4)"/>
+            <path d="M360 150 L210 228 L210 392" stroke="#60a5fa" stroke-width="4" fill="none" opacity="0.55" filter="url(#bBlur4)"/>
+
+            <!-- shadow -->
+            <ellipse cx="380" cy="482" rx="220" ry="34" fill="#000" opacity="0.5" filter="url(#bBlur)"/>
+
+            <!-- axis gizmo -->
+            <g transform="translate(72,442)" stroke-linecap="round">
+              <circle cx="0" cy="0" r="26" fill="rgba(10,13,20,.8)" stroke="rgba(255,255,255,.18)"/>
+              <path d="M0 0 L20 0" stroke="#ff6b6b" stroke-width="2"/>
+              <path d="M0 0 L-12 14" stroke="#3ddc97" stroke-width="2"/>
+              <path d="M0 0 L0 -20" stroke="#60a5fa" stroke-width="2"/>
+              <text x="24" y="4" fill="#ff9898" font-family="JetBrains Mono, monospace" font-size="9">X</text>
+              <text x="-25" y="24" fill="#8af0c2" font-family="JetBrains Mono, monospace" font-size="9">Y</text>
+              <text x="-3" y="-26" fill="#9cc8ff" font-family="JetBrains Mono, monospace" font-size="9">Z</text>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace" fill="rgba(255,255,255,.42)" font-size="9">
+              <text x="560" y="460">User Perspective</text>
+              <text x="560" y="476">Solid · 1.0</text>
+            </g>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">scena_hero.blend</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="mouse"></span>
+            <span data-icon="move"></span>
+            <span class="is-active" data-icon="camera"></span>
+            <span data-icon="sun"></span>
+            <span data-icon="image"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Outliner</span><i>View Layer</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#ffe0b8,#f59e4a)"></span><span class="name">Cube_Hero</span><span class="mode">Mesh</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#60a5fa,#243654)"></span><span class="name">Studio_Light</span><span class="mode">Area</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#3ddc97,#18202f)"></span><span class="name">Cam_Hero</span><span class="mode">Camera</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#3a4a66,#101827)"></span><span class="name">Floor</span><span class="mode">Mesh</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#8b5cf6,#1b2030)"></span><span class="name">HDRI_Studio</span><span class="mode">World</span></div>
+            <footer><span>5 obiektów</span><span>Eevee</span></footer>
+          </div>
+        </div>
+        <div class="art-note"><span class="dot"></span><span><strong>44 lekcje</strong> · od kostki do renderu</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>Modelowanie</b> · Topologia · Bevel · Subdivision · Sculpting · Retopologia · PBR · Shading · HDRI · Eevee · Cycles · Animacja · Rigging · Geometry Nodes · Render ·</span>
+      <span><b>Modelowanie</b> · Topologia · Bevel · Subdivision · Sculpting · Retopologia · PBR · Shading · HDRI · Eevee · Cycles · Animacja · Rigging · Geometry Nodes · Render ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Dwie ścieżki</div>
+          <h2>Jeden warsztat. Dwie <em>drogi.</em></h2>
+        </div>
+        <p>Możesz iść ścieżką modelowania i animacji albo lookdevu i renderu. Fundamenty są wspólne: świadome myślenie formą.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Program</div>
+          <h2>Dziesięć kursów. <em>Zero lania wody.</em></h2>
+        </div>
+        <p>Każda lekcja kończy się konkretnym ćwiczeniem w Blenderze. Wiedza, którą od razu wykorzystasz we własnym pliku.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow">Metoda</div>
+          <h2>Uczysz się <em>robieniem,</em> nie oglądaniem.</h2>
+          <p>Zamiast godzin teorii dostajesz krótką dawkę wiedzy, interaktywną piaskownicę i zadanie do wykonania. Postęp zapisuje się automatycznie.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div><h4>Czytasz zwięźle</h4><p>Każda lekcja to jedna konkretna umiejętność, skróty i typowe błędy. Bez historii Blendera.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div><h4>Testujesz w piaskownicy</h4><p>Kamera, topologia, światło i materiał PBR — narzędzia, które tłumaczą teorię ruchem i suwakiem.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div><h4>Robisz swój projekt</h4><p>Każda lekcja ma ćwiczenie. Każdy kurs — quiz i gotowy efekt, który możesz pokazać.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="kameraDemo">
+          <div class="demo-head">
+            <div class="demo-title"><span class="dot"></span> Piaskownica · kamera i kadr</div>
+            <div class="demo-badge">żywa demonstracja</div>
+          </div>
+          <div data-tool="camera"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lookdev">
+    <div class="wrap">
+      <div class="lookdev-panel">
+        <div class="lookdev-copy">
+          <div class="eyebrow" style="margin-bottom:0">Ścieżka 02</div>
+          <h2>Lookdev i render.<br>Od <em>materiału</em> do kadru.</h2>
+          <p>Nie uczymy kopiowania presetów. Uczymy języka światła i powierzchni: PBR, roughness, HDRI, setup 3-punktowy, Eevee i Cycles. Od pierwszego shadera po finalny render produktu.</p>
+          <div class="lookdev-tags">
+            <span>Materiały PBR</span>
+            <span>Światło studyjne</span>
+            <span>HDRI</span>
+            <span>Eevee / Cycles</span>
+            <span>Finalny render</span>
+          </div>
+          <a href="platform.html#/path/render" class="btn btn--primary">Wejdź w ścieżkę lookdevu <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="lookdev-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="lvBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#131a28"/>
+                <stop offset="0.55" stop-color="#0d121c"/>
+                <stop offset="1" stop-color="#08090d"/>
+              </linearGradient>
+              <radialGradient id="lvWarm" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffb066" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#ffb066" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvCool" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#60a5fa" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvBall" cx="0.36" cy="0.3" r="0.72">
+                <stop offset="0" stop-color="#fff4e4"/>
+                <stop offset="0.18" stop-color="#ffc27d"/>
+                <stop offset="0.55" stop-color="#b5663a"/>
+                <stop offset="0.82" stop-color="#3a2c3e"/>
+                <stop offset="1" stop-color="#0c1018"/>
+              </radialGradient>
+              <filter id="lvBlur"><feGaussianBlur stdDeviation="18"/></filter>
+              <filter id="lvBlur6"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect width="640" height="620" fill="url(#lvBg)"/>
+            <circle cx="250" cy="230" r="230" fill="url(#lvWarm)"/>
+            <circle cx="500" cy="300" r="210" fill="url(#lvCool)"/>
+
+            <ellipse cx="320" cy="505" rx="250" ry="42" fill="#000" opacity="0.55" filter="url(#lvBlur)"/>
+
+            <circle cx="320" cy="300" r="168" fill="url(#lvBall)"/>
+            <circle cx="320" cy="300" r="168" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+            <ellipse cx="320" cy="360" rx="110" ry="34" fill="rgba(96,165,250,.18)" filter="url(#lvBlur6)"/>
+            <circle cx="258" cy="240" r="26" fill="#fff" opacity="0.85" filter="url(#lvBlur6)"/>
+
+            <g stroke-linecap="round">
+              <path d="M120 120 L270 210" stroke="#ffb066" stroke-width="2" opacity="0.6"/>
+              <path d="M520 120 L390 200" stroke="#60a5fa" stroke-width="2" opacity="0.55"/>
+              <path d="M320 60 L320 150" stroke="#f4f2ed" stroke-width="2" opacity="0.22"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,255,255,.5)">
+              <text x="98" y="108">KEY · 1.0</text>
+              <text x="500" y="108">FILL · 0.35</text>
+              <text x="330" y="52">RIM · 0.6</text>
+              <text x="470" y="560">roughness 0.32</text>
+              <text x="470" y="576">metallic 0.00</text>
+            </g>
+            <g stroke="rgba(255,255,255,.2)" stroke-width="1" fill="none">
+              <rect x="42" y="440" width="110" height="70" rx="8"/>
+              <text x="54" y="462" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,255,255,.45)">RENDER</text>
+              <text x="54" y="480" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,255,255,.45)">2048 × 2048</text>
+              <text x="54" y="498" font-family="JetBrains Mono, monospace" font-size="9" fill="#7ee0c3">gotowe</text>
+            </g>
+          </svg>
+          <div class="palette-float" aria-label="Paleta materiałów">
+            <span>Materiały</span>
+            <button class="sw" style="background:#f59e4a" data-hex="#f59e4a" aria-label="Kopiuj #f59e4a"></button>
+            <button class="sw" style="background:#60a5fa" data-hex="#60a5fa" aria-label="Kopiuj #60a5fa"></button>
+            <button class="sw" style="background:#3ddc97" data-hex="#3ddc97" aria-label="Kopiuj #3ddc97"></button>
+            <button class="sw" style="background:#f4f2ed" data-hex="#f4f2ed" aria-label="Kopiuj #f4f2ed"></button>
+            <button class="sw" style="background:#1b2030" data-hex="#1b2030" aria-label="Kopiuj #1b2030"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2>Zanim <em>zaczniemy.</em></h2>
+          <p>Najczęstsze pytania osób, które chcą nauczyć się Blendera świadomie, a nie kolekcjonować tutoriale.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Czy kurs jest dla zupełnie początkujących? <span class="plus"></span></summary>
+            <p>Tak. Ścieżka startuje od interfejsu, nawigacji i pierwszej kostki. Nie zakładamy żadnej wcześniejszej wiedzy o 3D. Jeśli znasz podstawy, możesz zacząć od modelowania hard-surface lub materiałów.</p>
+          </details>
+          <details>
+            <summary>Czy potrzebuję mocnego komputera? <span class="plus"></span></summary>
+            <p>Do nauki modelowania i Eevee wystarczy przeciętny laptop. Cycles i duże sceny lubią więcej RAM-u i GPU, ale pierwsze kursy spokojnie wykonasz na skromnym sprzęcie.</p>
+          </details>
+          <details>
+            <summary>Czy Blender jest darmowy? <span class="plus"></span></summary>
+            <p>Tak. Blender jest otwartoźródłowy i darmowy, również do pracy komercyjnej. Wystarczy pobrać aktualną wersję ze strony blender.org.</p>
+          </details>
+          <details>
+            <summary>Ile czasu zajmie cała ścieżka? <span class="plus"></span></summary>
+            <p>Łącznie to około 40 godzin lekcji i drugie tyle praktyki. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, trzy do świadomego lookdevu i postprodukcji. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+          </details>
+          <details>
+            <summary>Czy dostanę certyfikat? <span class="plus"></span></summary>
+            <p>Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2>Otwórz nowy plik.<br>I <em>zacznij.</em></h2>
+          <p>Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Przejdź do platformy <span data-icon="arrowRight"></span></a>
+          <a href="#sciezki" class="btn btn--ghost">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>FORMA<small>akademia 3D</small></span>
+          </a>
+          <p>Niezbędnik warsztatowy dla osób, które myślą formą. Blender, lookdev i render bez zbędnych ozdobników.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Platforma</h5>
+            <a href="platform.html#/dashboard">Panel nauki</a>
+            <a href="platform.html#/courses">Katalog kursów</a>
+            <a href="platform.html#/practice">Piaskownica</a>
+            <a href="platform.html#/badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h5>Ścieżki</h5>
+            <a href="platform.html#/path/blender">Blender 3D</a>
+            <a href="platform.html#/path/render">Lookdev i render</a>
+            <a href="platform.html#/course/fundamenty">Fundamenty</a>
+            <a href="platform.html#/course/modelowanie">Modelowanie</a>
+          </div>
+          <div class="footer-col">
+            <h5>Informacje</h5>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda">Metoda</a>
+            <a href="README.md">Dokumentacja</a>
+            <a href="platform.html#/dashboard">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 FORMA · akademia Blendera 3D</div>
+        <div class="made"><span></span> Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-blender.js"></script>
+  <script src="assets/js/courses-blender-2.js"></script>
+  <script src="assets/js/courses-blender-3.js"></script>
+  <script src="assets/js/courses-render.js"></script>
+  <script src="assets/js/courses-render-2.js"></script>
+  <script src="assets/js/courses-blender-4.js"></script>
+  <script src="assets/js/courses-render-3.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
