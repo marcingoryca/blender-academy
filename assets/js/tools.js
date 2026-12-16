@@ -4,6 +4,8 @@
 (function () {
   "use strict";
 
+  const L = window.WL || ((pl) => pl);
+
   function el(tag, cls, html) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -15,11 +17,11 @@
     root.innerHTML =
       '<div class="tool-pad">' +
         '<div class="demo-canvas cam-wrap"><canvas class="cam-canvas"></canvas></div>' +
-        '<div class="camera-readout"><span>Ogniskowa</span><strong data-role="focalv">50 mm</strong></div>' +
-        '<input class="ctl" type="range" min="18" max="120" value="50" data-role="focal" aria-label="Ogniskowa">' +
-        '<div class="camera-readout"><span>Przysłona</span><strong data-role="fstopv">f/4</strong></div>' +
-        '<input class="ctl" type="range" min="1" max="16" value="4" data-role="fstop" aria-label="Przysłona">' +
-        '<p class="tool-help"><strong>Długość ogniskowej</strong> zmienia perspektywę, a <strong>przysłona</strong> — głębię ostrości. Krótka ogniskowa i szeroki kadr przesadzają perspektywę; długa spłaszcza scenę.</p>' +
+        '<div class="camera-readout"><span>' + L("Ogniskowa", "Focal length") + '</span><strong data-role="focalv">50 mm</strong></div>' +
+        '<input class="ctl" type="range" min="18" max="120" value="50" data-role="focal" aria-label="' + L("Ogniskowa", "Focal length") + '">' +
+        '<div class="camera-readout"><span>' + L("Przysłona", "Aperture") + '</span><strong data-role="fstopv">f/4</strong></div>' +
+        '<input class="ctl" type="range" min="1" max="16" value="4" data-role="fstop" aria-label="' + L("Przysłona", "Aperture") + '">' +
+        '<p class="tool-help">' + L("<strong>Długość ogniskowej</strong> zmienia perspektywę, a <strong>przysłona</strong> — głębię ostrości. Krótka ogniskowa i szeroki kadr przesadzają perspektywę; długa spłaszcza scenę.", "<strong>Focal length</strong> changes perspective, and the <strong>aperture</strong> changes depth of field. A short lens and wide frame exaggerate perspective; a long lens flattens the scene.") + '</p>' +
       "</div>";
     const canvas = root.querySelector(".cam-canvas");
     const W = 900, H = 450;
@@ -68,7 +70,7 @@
       ctx.strokeRect(24.5, 24.5, W - 49, H - 49);
       ctx.fillStyle = "rgba(255,255,255,.5)";
       ctx.font = "500 12px Manrope, sans-serif";
-      ctx.fillText("kadr " + (16 / 9).toFixed(2) + ":1", 36, 46);
+      ctx.fillText(L("kadr ", "frame ") + (16 / 9).toFixed(2) + ":1", 36, 46);
       ctx.textAlign = "right";
       ctx.fillText(f + " mm · f/" + fs, W - 36, H - 34);
       ctx.textAlign = "left";
@@ -83,14 +85,14 @@
       '<div class="tool-pad">' +
         '<div class="demo-canvas topo-wrap"><canvas class="topo-canvas"></canvas></div>' +
         '<div class="topo-bar">' +
-          '<div class="seg" role="group" aria-label="Poziom podziału">' +
-            '<button type="button" data-level="0">Blok</button>' +
+          '<div class="seg" role="group" aria-label="' + L("Poziom podziału", "Subdivision level") + '">' +
+            '<button type="button" data-level="0">' + L("Blok", "Block") + '</button>' +
             '<button type="button" data-level="1" class="is-active">Subdiv 1</button>' +
             '<button type="button" data-level="2">Subdiv 2</button>' +
           "</div>" +
-          '<label class="tool-toggle"><input type="checkbox" data-role="wire" checked> Siatka</label>' +
+          '<label class="tool-toggle"><input type="checkbox" data-role="wire" checked> ' + L("Siatka", "Wireframe") + '</label>' +
         "</div>" +
-        '<p class="tool-help">Subdivision Surface wygładza formę. <strong>Supporting loops</strong> przy krawędziach utrzymują jej ostrość — bez nich wszystko zamienia się w mydło.</p>' +
+        '<p class="tool-help">' + L("Subdivision Surface wygładza formę. <strong>Supporting loops</strong> przy krawędziach utrzymują jej ostrość — bez nich wszystko zamienia się w mydło.", "Subdivision Surface smooths the form. <strong>Supporting loops</strong> near the edges keep it sharp — without them everything turns into soap.") + '</p>' +
       "</div>";
     const canvas = root.querySelector(".topo-canvas");
     const W = 900, H = 420;
@@ -160,9 +162,9 @@
 
       ctx.fillStyle = "rgba(255,255,255,.55)";
       ctx.font = "500 12px Manrope, sans-serif";
-      ctx.fillText(wire ? "siatka kontrolna" : "shaded", 32, 42);
+      ctx.fillText(wire ? L("siatka kontrolna", "control cage") : "shaded", 32, 42);
       ctx.textAlign = "right";
-      ctx.fillText(level === 0 ? "baza" : "poziom " + level, W - 32, 42);
+      ctx.fillText(level === 0 ? L("baza", "base") : L("poziom ", "level ") + level, W - 32, 42);
       ctx.textAlign = "left";
     }
 
@@ -186,13 +188,13 @@
         '<div class="demo-canvas light-wrap"><canvas class="light-canvas"></canvas></div>' +
         '<div class="light-controls">' +
           '<div class="camera-readout"><span>Key</span><strong data-role="keyv">1.00</strong></div>' +
-          '<input class="ctl" type="range" min="0" max="200" value="100" data-role="key" aria-label="Światło główne">' +
+          '<input class="ctl" type="range" min="0" max="200" value="100" data-role="key" aria-label="' + L("Światło główne", "Key light") + '">' +
           '<div class="camera-readout"><span>Fill</span><strong data-role="fillv">0.35</strong></div>' +
-          '<input class="ctl" type="range" min="0" max="120" value="35" data-role="fill" aria-label="Światło wypełniające">' +
+          '<input class="ctl" type="range" min="0" max="120" value="35" data-role="fill" aria-label="' + L("Światło wypełniające", "Fill light") + '">' +
           '<div class="camera-readout"><span>Rim</span><strong data-role="rimv">0.60</strong></div>' +
-          '<input class="ctl" type="range" min="0" max="160" value="60" data-role="rim" aria-label="Światło konturowe">' +
+          '<input class="ctl" type="range" min="0" max="160" value="60" data-role="rim" aria-label="' + L("Światło konturowe", "Rim light") + '">' +
         "</div>" +
-        '<p class="tool-help">Klasyczny setup: <strong>key</strong> rysuje formę, <strong>fill</strong> odsłania cień, <strong>rim</strong> oddziela obiekt od tła. Wyłącz jeden z nich i zobacz, co znika.</p>' +
+        '<p class="tool-help">' + L("Klasyczny setup: <strong>key</strong> rysuje formę, <strong>fill</strong> odsłania cień, <strong>rim</strong> oddziela obiekt od tła. Wyłącz jeden z nich i zobacz, co znika.", "Classic setup: <strong>key</strong> shapes the form, <strong>fill</strong> opens the shadow, <strong>rim</strong> separates the object from the background. Turn one off and see what disappears.") + '</p>' +
       "</div>";
     const canvas = root.querySelector(".light-canvas");
     const W = 900, H = 430;
@@ -270,9 +272,9 @@
           '<div class="camera-readout"><span>Metallic</span><strong data-role="metalv">0.00</strong></div>' +
           '<input class="ctl" type="range" min="0" max="100" value="0" data-role="metal" aria-label="Metallic">' +
           '<div class="camera-readout"><span>Base color</span><strong data-role="basev">#c7d2fe</strong></div>' +
-          '<input class="ctl base-range" type="range" min="0" max="360" value="232" data-role="base" aria-label="Kolor bazowy">' +
+          '<input class="ctl base-range" type="range" min="0" max="360" value="232" data-role="base" aria-label="' + L("Kolor bazowy", "Base color") + '">' +
         "</div>" +
-        '<p class="tool-help"><strong>Roughness</strong> decyduje o rozmyciu odbić. <strong>Metallic</strong> zmienia sposób, w jaki powierzchnia odbija światło. Większość realistycznych materiałów to wartości pośrednie.</p>' +
+        '<p class="tool-help">' + L("<strong>Roughness</strong> decyduje o rozmyciu odbić. <strong>Metallic</strong> zmienia sposób, w jaki powierzchnia odbija światło. Większość realistycznych materiałów to wartości pośrednie.", "<strong>Roughness</strong> controls how blurred reflections are. <strong>Metallic</strong> changes how the surface reflects light. Most realistic materials sit in the middle.") + '</p>' +
       "</div>";
     const canvas = root.querySelector(".mat-canvas");
     const W = 900, H = 430;
@@ -341,7 +343,7 @@
 
       ctx.font = "500 12px Manrope, sans-serif";
       ctx.fillStyle = "rgba(255,255,255,.55)";
-      ctx.fillText((me > .5 ? "metal" : "dielektryk") + " · roughness " + ro.toFixed(2), 32, 40);
+      ctx.fillText((me > .5 ? L("metal", "metal") : L("dielektryk", "dielectric")) + " · roughness " + ro.toFixed(2), 32, 40);
       ctx.textAlign = "right";
       ctx.fillText(hex, W - 32, 40);
       ctx.textAlign = "left";

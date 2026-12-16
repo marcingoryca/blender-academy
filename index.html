@@ -6,6 +6,16 @@
   <title>FORMA — akademia Blendera 3D</title>
   <meta name="description" content="Naucz się Blendera od podstaw do zaawansowanych scen: modelowanie, sculpting, rigging, animacja, materiały PBR, światło, render, Geometry Nodes i postprodukcja. Praktyczne lekcje po polsku.">
   <meta name="theme-color" content="#08090d">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var s = localStorage.getItem("forma-lang");
+        var l = q === "en" || q === "pl" ? q : (s === "en" ? "en" : "pl");
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -28,6 +38,10 @@
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button class="lang-btn" type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+          <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
         <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
         <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
       </div>
@@ -413,6 +427,15 @@
   <script src="assets/js/courses-render-2.js"></script>
   <script src="assets/js/courses-blender-4.js"></script>
   <script src="assets/js/courses-render-3.js"></script>
+  <script src="assets/js/data/en/data.en.js"></script>
+  <script src="assets/js/data/en/courses-blender.en.js"></script>
+  <script src="assets/js/data/en/courses-blender-2.en.js"></script>
+  <script src="assets/js/data/en/courses-blender-3.en.js"></script>
+  <script src="assets/js/data/en/courses-render.en.js"></script>
+  <script src="assets/js/data/en/courses-render-2.en.js"></script>
+  <script src="assets/js/data/en/courses-blender-4.en.js"></script>
+  <script src="assets/js/data/en/courses-render-3.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/tools.js"></script>
   <script src="assets/js/landing.js"></script>
